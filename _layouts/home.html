@@ -8,7 +8,7 @@ layout: base
             <p>From liquid handlers to integrated lab systems, we create custom automation solutions that save time, reduce costs, and empower your team to focus on discovery.</p>
         </div>
         <div class="intro-image">
-            <img src="{{ '/assets/images/robopipes.png' | relative_url }}" alt="RoboDrop working">
+            <img src="{{ '/assets/images/robopipes.png' | relative_url }}" alt="RoboDrop working" loading="lazy">
         </div>
     </section>
 
@@ -87,7 +87,7 @@ layout: base
             <a href="{{ post.url | relative_url }}" class="news-preview">
                 {% if post.featured_image %}
                 <div class="news-image">
-                    <img src="{{ post.featured_image | relative_url }}" alt="post image">
+                    <img src="{{ post.featured_image | relative_url }}" alt="{{ post.title }}" loading="lazy">
                 </div>
                 {% endif %}
                 <h3>{{ post.title }}</h3>

@@ -6,8 +6,9 @@
     <title>{{ page.title | default: "RoboDrop Automation" }}</title>
     <link rel="stylesheet" href="{{ '/assets/styles.css' | relative_url }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    {% seo %}
+    <link rel="icon" type="image/png" href="{{ '/assets/robot.png' | relative_url }}">
 </head>
-<link rel="icon" type="image/png" href="/assets/robot.png">
 <body>
     <header>
         <div class="title-container">
@@ -20,17 +21,17 @@
             </a>
         </div>
         <div class="nav-container">
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+        <button class="hamburger" id="hamburger" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
             <nav>
                 <div class="menu" id="menu">
                     <a href="/#services">Services</a>
                     <a href="{{ '/news/' | relative_url }}" class="nav-link">News</a>
                     <a href="{{ '/about/' | relative_url }}" class="nav-link">About</a>
-                    <a href="#contact" class="contact-link">Contact</a>
+                    <a href="/#contact" class="contact-link">Contact</a>
                 </div>
             </nav>
         </div>
@@ -69,7 +70,7 @@
     <hr> <!-- Horizontal line -->
 
     <footer>
-        <p>&copy; 2024 RoboDrop. All Rights Reserved.</p>
+        <p>&copy; 2026 RoboDrop. All Rights Reserved.</p>
         <a href="https://linkedin.com/company/robodrop-automation/" target="_blank" rel="noopener noreferrer" class="social-link">
             <img src="/assets/images/linkedin_logo.png" alt="LinkedIn" class="social-icon">
         </a>
@@ -81,31 +82,48 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const hamburger = document.getElementById('hamburger');
-        const menu = document.getElementById('menu');
+  document.addEventListener('DOMContentLoaded', () => {
+    const hamburger = document.getElementById('hamburger');
+    const menu = document.getElementById('menu');
 
-        // Ensure the menu is collapsed initially
-        menu.classList.remove('active');
+    // Ensure the menu is collapsed initially
+    menu.classList.remove('active');
+    hamburger.setAttribute('aria-expanded', 'false');
 
-        // Toggle the menu on hamburger click
-        hamburger.addEventListener('click', (event) => {
-            menu.classList.toggle('active');
-            event.stopPropagation(); // Prevent this click from triggering the click outside event
-        });
-
-        // Close the menu when resizing to larger screens
-        window.addEventListener('resize', () => {
-            if (window.innerWidth > 768) {
-                menu.classList.remove('active');
-            }
-        });
-
-        // Collapse menu when clicking outside
-        document.addEventListener('click', (event) => {
-            if (!menu.contains(event.target) && !hamburger.contains(event.target)) {
-                menu.classList.remove('active');
-            }
-        });
+    // Toggle the menu on hamburger click
+    hamburger.addEventListener('click', (event) => {
+      menu.classList.toggle('active');
+      const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+      hamburger.setAttribute('aria-expanded', String(!expanded));
+      event.stopPropagation();
     });
+
+    // Close the menu when resizing to larger screens
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) {
+        menu.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Collapse menu when clicking outside
+    document.addEventListener('click', (event) => {
+      if (!menu.contains(event.target) && !hamburger.contains(event.target)) {
+        menu.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Highlight all code blocks
+    document.querySelectorAll('pre code').forEach((block) => {
+      hljs.highlightElement(block);
+    });
+
+    // Lazy-load all images
+    document.querySelectorAll('img').forEach((img) => {
+      if (!img.hasAttribute('loading')) {
+        img.setAttribute('loading', 'lazy');
+      }
+    });
+  });
 </script>

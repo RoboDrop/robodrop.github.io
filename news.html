@@ -9,7 +9,7 @@ permalink: "/news/"
       <div class="news-preview">
           {% if post.featured_image %}
           <div class="news-image">
-              <img src="{{ post.featured_image | relative_url }}" alt="post image">
+              <img src="{{ post.featured_image | relative_url }}" alt="{{ post.title }}" loading="lazy">
           </div>
           {% endif %}
           <h3>{{ post.title }}</h3>

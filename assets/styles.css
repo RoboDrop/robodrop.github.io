@@ -111,6 +111,15 @@ nav a.contact-link:hover {
 
 /* Hamburger for mobile */
 .hamburger {
+    /* Reset default button styling to mimic original div */
+    background: none;
+    border: none;
+    padding: 0;
+    /* Remove native button styling */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    /* Hamburger container */
     display: none;
     flex-direction: column;
     cursor: pointer;
@@ -514,8 +523,9 @@ nav a.contact-link:hover {
   text-align: center;
   line-height: 1.4;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
 .home-latest-posts .news-preview p {
@@ -754,8 +764,8 @@ nav a.contact-link:hover {
   padding: 20px;
   background-color: #1e1e2f; /* Match the site's background */
   min-height: 100vh; /* Ensures the footer stays at the bottom */
-  position; relative;
-  z-index; 1;
+  position: relative;
+  z-index: 1;
 }
 
 /* Post article styling */
@@ -768,8 +778,8 @@ nav a.contact-link:hover {
   padding: 20px;
   box-sizing: border-box;
   color: #d1d5db; /* Match site text color */
-  position; relative;
-  z-index; 1;
+  position: relative;
+  z-index: 1;
 }
 
 /* Header styling */
