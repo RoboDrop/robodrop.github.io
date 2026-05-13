@@ -91,7 +91,7 @@ layout: base
                 </div>
                 {% endif %}
                 <h3>{{ post.title }}</h3>
-                <p>{{ post.excerpt | truncatewords: 30 }}</p>
+                <p>{{ post.excerpt | strip_html | truncatewords: 30 }}</p>
             </a>
             {% endfor %}
         </div>
