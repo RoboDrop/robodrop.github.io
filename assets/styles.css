@@ -826,6 +826,21 @@ nav a.contact-link:hover {
   margin-bottom: 20px;
 }
 
+.post-body a {
+  color: #10a37f;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+.post-body a:hover {
+  color: #28e9a5;
+}
+
+.post-body a:visited {
+  color: #10a37f;
+}
+
 /* Mobile responsiveness */
 @media (max-width: 768px) {
   .post {

@@ -19,7 +19,7 @@ TCS isn't always running by default. To turn it on:
 2. Put the robot in **Computer Control Mode** (not Manual) from the Operator Control panel.
 3. Verify TCS is running in the Operator Control panel. The default port is `10100`.
 
-Brooks' TCS docs and command reference live at the [Brooks PreciseFlex support archive](https://www.brooks.com/support/brooks-preciseflex-support/archive/tcp-command-server-(tcs)/), and the [AD-SDL pf400_module](https://github.com/AD-SDL/pf400_module) is a good reference for the protocol if the official docs are gated.
+Brooks' TCS docs and command reference live at the [Brooks PreciseFlex support archive](https://www.brooks.com/support/brooks-preciseflex-support/archive/tcp-command-server-(tcs)/).
 
 Once TCS is up, any program that can open a TCP socket and parse strings can drive the robot.
 
