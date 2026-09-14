@@ -803,6 +803,7 @@ nav a.contact-link:hover {
 
 /* Header styling */
 .post-header {
+  display: block;
   margin-bottom: 20px;
   text-align: center; /* Center the title and meta info */
 }
@@ -839,6 +840,29 @@ nav a.contact-link:hover {
 
 .post-body a:visited {
   color: #10a37f;
+}
+
+.post-demo {
+  margin: 28px 0;
+}
+
+.post-demo-link {
+  display: block;
+  cursor: zoom-in;
+}
+
+.post-demo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #111;
+}
+
+.post-demo figcaption {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #b8bec8;
 }
 
 /* Mobile responsiveness */

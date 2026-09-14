@@ -29,6 +29,9 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
   - jekyll-minifier
+jekyll-minifier:
+  uglifier_args:
+    harmony: true
 exclude:
   - _site
   - Gemfile
