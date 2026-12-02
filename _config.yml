@@ -57,3 +57,10 @@ exclude:
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
+
+# Unlisted demo: accessible by direct link, omitted from discovery pages.
+defaults:
+  - scope:
+      path: "motion-studio"
+    values:
+      sitemap: false
